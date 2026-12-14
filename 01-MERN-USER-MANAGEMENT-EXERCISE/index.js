@@ -1,51 +1,45 @@
-
-require("dotenv").config();
-
 const express = require("express");
+const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 const userRoutes = require("./routes/userRoute");
 const errorMiddleware = require("./middleware/errorMiddleware");
 
+dotenv.config();
+
 const app = express();
 
-// Middleware
+// Enable JSON body parsing so req.body works for POST and PATCH requests
 app.use(express.json());
 
-// Health Check
+// API 1: Health check endpoint
 app.get("/health", (req, res) => {
-    res.status(200).json({
-        status: "OK",
-        message: "Server is running"
-    });
+  res.status(200).json({
+    status: "OK",
+    message: "Server is running",
+  });
 });
 
-// User Routes
+// User CRUD routes
 app.use("/api/users", userRoutes);
 
-// Unknown Route
-app.use((req, res, next) => {
-    const error = new Error("Route not found");
-    error.statusCode = 404;
-    next(error);
+// 404 handler for unknown routes
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: "Route not found",
+  });
 });
 
-// Error Middleware
+// Centralized error handler (must be registered after all routes)
 app.use(errorMiddleware);
 
-// Start Server
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-    try {
-        await connectDB();
-
-        app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
-        });
-    } catch (error) {
-        console.log("Server startup failed:", error.message);
-        process.exit(1);
-    }
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+  });
 };
 
 startServer();

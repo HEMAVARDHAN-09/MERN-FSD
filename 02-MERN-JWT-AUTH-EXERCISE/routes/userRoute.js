@@ -1,30 +1,21 @@
-
 const express = require("express");
-
 const {
-    getAllUsers,
-    getUserById,
-    updateUser,
-    deleteUser
+  getAllUsers,
+  getAUser,
+  updateUser,
+  deleteUser,
 } = require("../controller/userController");
-
 const {
-    protect,
-    authorize
+  protect,
+  authorizeRoles,
+  ownProfileOrAdmin,
 } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-// Get all users - ADMIN only
-router.get("/", protect, authorize("ADMIN"), getAllUsers);
-
-// Get user by ID - USER (own profile) or ADMIN
-router.get("/:id", protect, getUserById);
-
-// Update user - USER (own profile) or ADMIN
-router.patch("/:id", protect, updateUser);
-
-// Delete user - ADMIN only
-router.delete("/:id", protect, authorize("ADMIN"), deleteUser);
+router.get("/", protect, authorizeRoles("ADMIN"), getAllUsers);
+router.get("/:id", protect, ownProfileOrAdmin, getAUser);
+router.patch("/:id", protect, ownProfileOrAdmin, updateUser);
+router.delete("/:id", protect, authorizeRoles("ADMIN"), deleteUser);
 
 module.exports = router;

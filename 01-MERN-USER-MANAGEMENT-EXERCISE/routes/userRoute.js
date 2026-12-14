@@ -1,22 +1,18 @@
-
 const express = require("express");
+const {
+  addUser,
+  getAllUsers,
+  getAUser,
+  updateUser,
+  deleteUser,
+} = require("../controller/userController");
+
 const router = express.Router();
 
-const userController = require("../controller/userController");
-
-// Create User
-router.post("/", userController.addUser);
-
-// Get All Users
-router.get("/", userController.getAllUsers);
-
-// Get Single User
-router.get("/:id", userController.getAUser);
-
-// Update User
-router.patch("/:id", userController.updateUser);
-
-// Delete User
-router.delete("/:id", userController.deleteUser);
+router.post("/", addUser);
+router.get("/", getAllUsers);
+router.get("/:id", getAUser);
+router.patch("/:id", updateUser);
+router.delete("/:id", deleteUser);
 
 module.exports = router;
