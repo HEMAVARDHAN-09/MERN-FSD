@@ -1,16 +1,82 @@
-# React + Vite
+# MERN Authentication Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React authentication exercise that provides registration, login, protected dashboard access, session restoration, profile refresh, and logout functionality.
 
-Currently, two official plugins are available:
+## Live Deployment
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[https://mern-fsd-vert.vercel.app](https://mern-fsd-vert.vercel.app)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- User registration with form validation
+- User login and logout
+- Persistent session restoration
+- Protected dashboard routes
+- Guest-only login and registration routes
+- Profile refresh from the dashboard
+- Automatic redirect on expired or unauthorized sessions
+- Customer and admin dashboard views
+- Responsive authentication UI
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React 19
+- Vite 8
+- React Router 7
+- Axios
+- CSS
+- Oxlint
+
+## API Integration
+
+The frontend uses `/api` as its base path and connects to these backend endpoints:
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+- `POST /api/auth/logout`
+
+During local development, Vite proxies `/api` requests to:
+
+`https://mern-fsd-xxod.onrender.com`
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Run Locally
+
+```bash
+npm run dev
+```
+
+The application will be available at the local URL shown by Vite.
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+### Run Lint
+
+```bash
+npm run lint
+```
+
+## Project Structure
+
+- `src/pages` - Login, registration, dashboard, and 404 pages
+- `src/components` - Protected and public-only route guards
+- `src/context` - Authentication state and session management
+- `src/api` - Axios client and authentication API functions
+- `src/utils` - Form and registration validation helpers
