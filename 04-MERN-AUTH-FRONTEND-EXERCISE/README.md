@@ -4,7 +4,7 @@ A React authentication exercise that provides registration, login, protected das
 
 ## Live Deployment
 
-[https://mern-fsd-vert.vercel.app](https://mern-fsd-vert.vercel.app)
+https://mern-fsd-vert.vercel.app
 
 ## Features
 
